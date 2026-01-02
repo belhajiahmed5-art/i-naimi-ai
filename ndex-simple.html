@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>i.naimi.ai - نسخة بسيطة تعمل أكيد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: #050816;
+      color: #f9fafb;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5,8,22,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148,163,184,0.25);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+    }
+    .logo-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg,#6366f1,#22d3ee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #020617;
+    }
+    .logo span.highlight { color: #22d3ee; }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: #9ca3af;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+    }
+    .nav-links a:hover {
+      color: #f9fafb;
+      background: rgba(148,163,184,0.15);
+    }
+    .btn {
+      border-radius: 999px;
+      padding: 0.5rem 1.2rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg,#6366f1,#22d3ee);
+      color: #020617;
+    }
+
+    .hero {
+      padding: 2.5rem 0 2rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    @media(max-width:800px){
+      .hero-grid{grid-template-columns: minmax(0,1fr);}
+    }
+    .hero-title {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg,#22d3ee,#6366f1);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      max-width: 30rem;
+      margin-bottom: 1.2rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 0.7rem;
+    }
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+    .hero-card {
+      background: #0b1020;
+      border-radius: 18px;
+      padding: 1rem;
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    section { padding: 2rem 0; }
+    .section-header { margin-bottom: 1.2rem; }
+    .section-title { font-size: 1.3rem; margin-bottom: 0.2rem; }
+    .section-subtitle { font-size: 0.9rem; color: #9ca3af; max-width: 32rem; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 1rem;
+    }
+    @media(max-width:900px){.grid-3{grid-template-columns: repeat(2,minmax(0,1fr));}}
+    @media(max-width:600px){.grid-3{grid-template-columns: minmax(0,1fr);}}
+    .card {
+      background: #0b1020;
+      border-radius: 14px;
+      padding: 0.9rem;
+      border: 1px solid rgba(148,163,184,0.35);
+      font-size: 0.9rem;
+    }
+    .card-icon { margin-bottom: 0.4rem; }
+    footer {
+      border-top: 1px solid rgba(148,163,184,0.25);
+      padding: 1rem 0 1.4rem;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      background: #020617;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="logo">
+        <div class="logo-pill">ai</div>
+        <span>i.naimi.<span class="highlight">ai</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#hero">الرئيسية</a>
+        <a href="#paths">مسارات التعلم</a>
+        <a href="#languages">لغات البرمجة</a>
+      </nav>
+      <button class="btn btn-primary" onclick="scrollToId('paths')">ابدأ الآن</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            منصة عربية لتعلم البرمجة خطوة بخطوة
+          </div>
+          <h1 class="hero-title">
+            تعلم لغات البرمجة<br>
+            <span>من الصفر إلى أول مشروع لك</span>
+          </h1>
+          <p class="hero-subtitle">
+            هذا موقع <strong>i.naimi.ai</strong> التعليمي، يساعدك على دخول عالم البرمجة بمسارات واضحة
+            وبشرح مبسط باللغة العربية.
+          </p>
+          <button class="btn btn-primary" onclick="scrollToId('paths')">
+            ابدأ مسار التعلم
+          </button>
+        </div>
+        <aside class="hero-card">
+          <strong>ملاحظة:</strong><br>
+          زر "ابدأ الآن" ينقلك مباشرة إلى قسم "مسارات التعلم" في هذه الصفحة.<br>
+          إذا رأيت أنه يعمل هنا، فالمشكلة في النسخة الكبيرة من الموقع وسنصلحها بعد ذلك.
+        </aside>
+      </div>
+    </section>
+
+    <!-- مسارات التعلم -->
+    <section id="paths">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">مسارات التعلم</h2>
+          <p class="section-subtitle">
+            اختر المسار الذي تحب أن تبدأ منه رحلتك في البرمجة.
+          </p>
+        </header>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">🎨</div>
+            <h3>واجهة أمامية (Front-end)</h3>
+            <p>تعلم HTML, CSS, JavaScript لبناء واجهات مواقع جميلة.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>خلفية (Back-end)</h3>
+            <p>تعلم منطق السيرفر وقواعد البيانات وواجهات الـ API.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📊</div>
+            <h3>البيانات والذكاء الاصطناعي</h3>
+            <p>استخدم Python لتحليل البيانات وبناء نماذج ذكية.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- لغات البرمجة -->
+    <section id="languages">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">لغات البرمجة المقترحة</h2>
+          <p class="section-subtitle">
+            بعض اللغات التي يمكنك البدء بها في رحلتك.
+          </p>
+        </header>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">🐍</div>
+            <h3>Python</h3>
+            <p>سهلة ومناسبة للمبتدئين ومفيدة في مجالات متعددة.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🕸️</div>
+            <h3>JavaScript</h3>
+            <p>لغة الويب الأساسية لتطوير واجهات المواقع.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">☕</div>
+            <h3>Java</h3>
+            <p>مستخدمة في الأنظمة الكبيرة وتطبيقات أندرويد.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        © 2026 <strong>i.naimi.ai</strong> – جميع الحقوق محفوظة. <br>
+        هذا الموقع إهداء إلى نفسي: <strong>نعيمي إلياس</strong>.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  </script>
+</body>
+</html>
